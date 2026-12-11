@@ -1,0 +1,76 @@
+# Прод (VPS): приложение живёт в двух цветах (blue/green). В каждый момент
+# активен один; деплой поднимает второй, ждёт healthcheck и переключает Caddy
+# через файл upstream — без остановки текущего урока.
+# db + caddy работают постоянно; миграции применяются отдельно (см. deploy/README.md).
+x-app: &app
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://valschool:valschool@db:5432/valschool?sslmode=disable
+    PORT: "8585"
+    UPLOADS_DIR: /srv/uploads
+  volumes:
+    - ./uploads:/srv/uploads
+  depends_on:
+    db:
+      condition: service_healthy
+  extra_hosts:
+    - "api.telegram.org:149.154.167.220"
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8585/api/healthz >/dev/null || exit 1"]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+    start_period: 5s
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: valschool
+      POSTGRES_PASSWORD: valschool
+      POSTGRES_DB: valschool
+    volumes:
+      - valschool_pgdata:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U valschool"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app-blue:
+    <<: *app
+    image: valschool-app:blue
+    profiles: ["blue"]
+    container_name: valschool-app-blue
+
+  app-green:
+    <<: *app
+    image: valschool-app:green
+    profiles: ["green"]
+    container_name: valschool-app-green
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # активный цвет (app-blue / app-green) лежит в state/upstream;
+      # монтируем каталог, чтобы атомарная замена файла была видна Caddy
+      - ./state:/etc/caddy/state:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  valschool_pgdata:
+  caddy_data:
+  caddy_config:

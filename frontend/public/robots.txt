@@ -1,0 +1,11 @@
+User-agent: *
+# витрина открыта для индексации
+Allow: /
+# личные зоны учеников и учителя, API и медиа — закрыты
+Disallow: /s/
+Disallow: /t/
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /login
+
+Sitemap: https://vvalab.com/sitemap.xml

@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label[for] { cursor: pointer; }
+  button:disabled,
+  [aria-disabled="true"] { cursor: not-allowed; }
+}
+
+/* ============================================================
+   Тема «Тетрадь»: бумага в клетку, синие чернила, красная
+   ручка преподавателя. Рабочие экраны спокойные: тема живёт
+   в бумаге, цвете и шрифтах, без лишнего декора.
+   ============================================================ */
+
+/* Commissioner — интерфейс, Caveat — рукописные акценты.
+   Сабсеты кириллица + латиница, лежат в public/fonts. */
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/commissioner-cyrillic-normal-400.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/commissioner-latin-normal-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/commissioner-cyrillic-normal-500.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/commissioner-latin-normal-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/commissioner-cyrillic-normal-600.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/commissioner-latin-normal-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/commissioner-cyrillic-normal-700.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/commissioner-latin-normal-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-cyrillic-normal-600.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-normal-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/manrope-cyrillic-normal-400.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-normal-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/manrope-cyrillic-normal-600.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-normal-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/manrope-cyrillic-normal-800.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-normal-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-manrope: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-page: #fdfdf9;      /* бумага */
+  --color-ink: #1e2a44;       /* чернила */
+  --color-ink-soft: #5e6b85;  /* вторичный текст */
+  --color-brand: #2b4ea3;     /* синие чернила: действия и активное */
+  --color-brand-strong: #1f3a7c;
+  --color-brand-soft: #e9effa;
+  --color-sidebar: #ffffff;
+  --color-hairline: #e3e7ef;
+  --color-danger: #d5382e;    /* красная ручка: ошибки и правки */
+
+  --radius-card: 14px;
+}
+
+body {
+  @apply bg-page font-sans text-ink antialiased;
+}
+
+/* длинные ссылки/URL не рвут сетку; обычный текст переносится целыми словами */
+a,
+code {
+  overflow-wrap: anywhere;
+}
+
+/* тетрадная клетка: только витрина и экраны входа */
+.bg-grid {
+  background-image:
+    linear-gradient(#eef3f9 1px, transparent 1px),
+    linear-gradient(90deg, #eef3f9 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* витрина Валерии (окт. 2026): фиолетовая тема, действует только
+   внутри лендинга, кабинет остаётся в «Тетради» */
+.theme-violet {
+  --color-ink: #0e0e2e;
+  --color-ink-soft: #5c5c72;
+  --color-brand: #6d4ad8;
+  --color-brand-strong: #5938c4;
+  --color-brand-soft: #f1ecfd;
+  --color-hairline: #e7e5f2;
+}
+
+/* красная линия полей, как в школьной тетради (витрина) */
+.margin-line::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: clamp(28px, 7vw, 96px);
+  width: 2px;
+  background: rgba(213, 56, 46, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* «листок» с тенью-смещением, как приклеенная страница */
+.sheet-shadow {
+  box-shadow: 4px 5px 0 rgba(30, 42, 68, 0.07);
+}
+
+/* рукописная правка красной ручкой: зачёркнутое слово + слово над строкой */
+.pen-fix {
+  position: relative;
+  white-space: nowrap;
+}
+.pen-fix::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 2.5px;
+  background: #d5382e;
+  transform: rotate(-3deg);
+  border-radius: 2px;
+}
+.pen-fix-word {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.16em);
+  transform: translateX(-50%) rotate(-2deg);
+  color: #d5382e;
+  font-family: "Caveat", "Segoe Script", cursive;
+  font-weight: 600;
+  font-size: 0.82em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Витрина VVLab ред.2: Inter (кир+лат) + Space Grotesk (лат) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-cyrillic-normal-400.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-normal-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-cyrillic-normal-600.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-normal-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/space-grotesk-latin-normal-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ============================================================
+   Витрина VVLab (ред. 2, нояб. 2026): перенос макета
+   vvlab-site.zip. Классы охвачены .vv2, кабинет не затронут.
+   Шрифты: Space Grotesk (латиница) + Inter (кириллица+латиница),
+   самохостинг в public/fonts.
+   ============================================================ */
+.vv2 {
+  --vv-bg: #F6F8FB;
+  --vv-ink: #0F1B2D;
+  --vv-ink-soft: #33415A;
+  --vv-muted: #4A5568;
+  --vv-accent: #2F5BEA;
+  --vv-accent-hover: #2548C0;
+  --vv-accent-light: #5B8CFF;
+  --vv-plate: #DCE5FB;
+  --vv-line: #DDE3EE;
+  --vv-card: #fff;
+  --vv-card-soon: #EEF1F7;
+  --vv-ph-bg: #E4E9F3;
+  --vv-ph-line: #9AA7C0;
+  --vv-on-dark-muted: #C9D3E6;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--vv-bg);
+  color: var(--vv-ink);
+}
+.vv2 h1, .vv2 h2, .vv2 h3 { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; margin: 0; }
+.vv2 img { max-width: 100%; display: block; }
+.vv2 a { color: var(--vv-accent); text-decoration: none; }
+.vv2 a:focus-visible, .vv2 button:focus-visible, .vv2 input:focus-visible, .vv2 textarea:focus-visible { outline: 3px solid var(--vv-accent-light); outline-offset: 3px; border-radius: 6px; }
+
+.vv2 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+
+.vv2 .btn { display: inline-block; background: var(--vv-accent); color: #fff; padding: 14px 24px; border-radius: 10px; font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.vv2 .btn:hover { background: var(--vv-accent-hover); }
+
+/* Header */
+.vv2 .header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+.vv2 .header-actions { display: flex; gap: 24px; align-items: center; }
+.vv2 .logo { display: flex; flex-direction: column; color: var(--vv-ink); }
+.vv2 .logo-row { display: flex; align-items: flex-start; gap: 3px; }
+.vv2 .logo-word { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 700; font-size: 46px; line-height: 1; color: var(--vv-accent); letter-spacing: -0.01em; }
+.vv2 .logo-tag { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; margin-top: 8px; }
+.vv2 .lang { font-size: 14px; color: var(--vv-muted); }
+.vv2 .lang button { background: none; border: 0; padding: 0; font: inherit; color: var(--vv-muted); cursor: pointer; }
+.vv2 .lang button.on { color: var(--vv-accent); font-weight: 600; }
+
+/* Hero */
+.vv2 .hero { display: flex; gap: 64px; align-items: center; padding-top: 48px; padding-bottom: 64px; flex-wrap: wrap; }
+.vv2 .hero-text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; }
+.vv2 .eyebrow { margin: 0; font-size: 14px; font-weight: 600; color: var(--vv-accent); }
+.vv2 .hero h1 { font-size: 56px; line-height: 1.08; }
+.vv2 .lead { font-size: 19px; line-height: 1.55; color: var(--vv-ink-soft); margin: 0; }
+.vv2 .hero-photo { position: relative; flex: 0 0 420px; height: 520px; max-width: 100%; }
+.vv2 .hero-plate { position: absolute; top: 24px; left: 24px; right: -24px; bottom: -24px; background: var(--vv-plate); border-radius: 24px; }
+.vv2 .hero-photo img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 24px; }
+.vv2 .hero-badge { position: absolute; left: -20px; bottom: 32px; background: #fff; border-radius: 14px; padding: 14px 20px; box-shadow: 0 8px 24px rgba(15, 27, 45, 0.14); display: flex; flex-direction: column; }
+.vv2 .hero-badge strong { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 28px; }
+.vv2 .hero-badge span { font-size: 13px; color: var(--vv-muted); }
+
+/* Stats strip */
+.vv2 .stats { background: var(--vv-ink); color: #fff; }
+.vv2 .stats-inner { display: flex; justify-content: space-between; gap: 32px; padding-top: 36px; padding-bottom: 36px; flex-wrap: wrap; }
+.vv2 .stats h2 { font-size: 40px; }
+.vv2 .stats-label { color: var(--vv-on-dark-muted); }
+
+/* Courses */
+.vv2 .courses { padding-top: 72px; padding-bottom: 72px; }
+.vv2 .courses h2, .vv2 .results h2 { font-size: 36px; margin-bottom: 32px; }
+.vv2 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.vv2 .card { background: var(--vv-card); border: 1px solid var(--vv-line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.vv2 .card h3 { font-size: 26px; }
+.vv2 .card p { margin: 0; color: var(--vv-ink-soft); line-height: 1.5; }
+.vv2 .card-soon { background: var(--vv-card-soon); }
+.vv2 .card-soon p { color: var(--vv-muted); }
+.vv2 .card-link { font-weight: 600; margin-top: auto; }
+
+/* Trial */
+.vv2 .trial { background: #fff; border-top: 1px solid var(--vv-line); }
+.vv2 .trial-inner { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 28px; }
+.vv2 .trial h2 { font-size: 36px; }
+.vv2 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.vv2 .steps h3 { font-size: 20px; }
+.vv2 .trial p { margin: 0; }
+.vv2 .muted-inline { margin-left: 16px; color: var(--vv-muted); }
+
+/* Форма заявки (механика платформы, оформление макета) */
+.vv2 .apply-card { background: var(--vv-bg); border: 1px solid var(--vv-line); border-radius: 16px; padding: 28px; display: grid; gap: 14px; max-width: 560px; }
+.vv2 .apply-card label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--vv-ink-soft); }
+.vv2 .apply-card input, .vv2 .apply-card textarea { border: 1px solid var(--vv-line); border-radius: 10px; padding: 12px 14px; font: inherit; color: var(--vv-ink); background: #fff; width: 100%; }
+.vv2 .apply-card textarea { min-height: 84px; resize: vertical; }
+.vv2 .apply-card input:focus, .vv2 .apply-card textarea:focus { outline: 3px solid var(--vv-accent-light); outline-offset: 0; border-color: var(--vv-accent-light); }
+.vv2 .apply-done { font-size: 17px; color: var(--vv-ink-soft); padding: 12px 0; }
+
+/* Course page */
+.vv2 .page { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; padding-bottom: 48px; }
+.vv2 .page h1 { font-size: 48px; }
+.vv2 .page .lead { max-width: 720px; }
+.vv2 .back { font-weight: 600; }
+.vv2 .results { padding-bottom: 64px; }
+.vv2 .ph { background: var(--vv-ph-bg); border: 2px dashed var(--vv-ph-line); border-radius: 16px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--vv-muted); font-size: 14px; }
+.vv2 .ph-review { height: 160px; }
+.vv2 .cert { margin: 0; }
+.vv2 .cert img { border-radius: 12px; border: 1px solid var(--vv-line); }
+.vv2 .cert figcaption { margin-top: 8px; font-weight: 600; }
+.vv2 .review { margin: 0; max-width: 720px; font-size: 19px; line-height: 1.55; color: var(--vv-ink-soft); }
+.vv2 .review footer { margin-top: 12px; font-size: 14px; color: var(--vv-muted); }
+.vv2 .band { background: var(--vv-ink); color: #fff; }
+.vv2 .band-inner { padding-top: 48px; padding-bottom: 48px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.vv2 .band h2 { font-size: 30px; }
+
+/* Диалог входа (прежняя форма, в цветах новой витрины) */
+.vv2 .login-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 27, 45, 0.66); display: grid; place-items: center; padding: 16px; }
+.vv2 .login-card { width: min(400px, 100%); background: #fff; border-radius: 16px; padding: 32px; position: relative; box-shadow: 0 18px 80px rgba(15, 27, 45, 0.28); }
+.vv2 .login-close { position: absolute; right: 16px; top: 16px; border: 0; background: none; padding: 8px; cursor: pointer; color: var(--vv-muted); border-radius: 8px; }
+.vv2 .login-close:hover { color: var(--vv-ink); }
+.vv2 .login-card h2 { font-size: 26px; margin: 18px 0 6px; }
+.vv2 .login-intro { color: var(--vv-muted); font-size: 14px; line-height: 1.5; margin: 0 0 18px; }
+.vv2 .login-card form { display: grid; gap: 8px; margin-top: 8px; }
+.vv2 .login-card label { font-size: 13px; font-weight: 600; color: var(--vv-ink-soft); }
+.vv2 .login-card input { border: 1px solid var(--vv-line); border-radius: 10px; min-height: 44px; padding: 11px 13px; margin-bottom: 10px; font: inherit; color: var(--vv-ink); }
+.vv2 .login-card input:focus { outline: 3px solid var(--vv-accent-light); outline-offset: 0; border-color: var(--vv-accent-light); }
+.vv2 .login-card form .btn { margin-top: 10px; }
+.vv2 .login-notice { background: var(--vv-plate); border-radius: 12px; color: #1d3a8f; padding: 12px; font-size: 13px; line-height: 1.5; margin: 14px 0 0; }
+
+.vv2 .footer { padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--vv-muted); }
+
+@media (max-width: 720px) {
+  .vv2 .wrap { padding: 0 20px; }
+  .vv2 .hero { gap: 40px; }
+  .vv2 .hero h1 { font-size: 38px; }
+  .vv2 .hero-photo { flex-basis: auto; width: 100%; height: 440px; }
+  .vv2 .hero-plate { right: -12px; }
+  .vv2 .hero-badge { left: 8px; }
+  .vv2 .logo-word { font-size: 38px; }
+  .vv2 .page h1 { font-size: 36px; }
+  .vv2 .courses h2, .vv2 .results h2, .vv2 .trial h2 { font-size: 28px; }
+}
+
+/* ============================================================
+   Указка учителя и «Внимание на упражнение».
+   Адресуемые объекты имеют data-target-id. В режиме указки учитель
+   видит пунктирные рамки, объект под курсором — подсвечен. У ученика
+   на объект накладывается мигающая рамка .pointer-blink.
+   ============================================================ */
+.pointer-canvas [data-target-id],
+.pointer-canvas[data-target-id] {
+  outline: 1px dashed rgba(34, 183, 232, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pointer-canvas [data-target-id] [data-target-id] {
+  outline-color: rgba(34, 183, 232, 0.3);
+  outline-offset: 1px;
+}
+.pointer-hover {
+  outline: 2px solid #22b7e8 !important;
+  outline-offset: 1px;
+  background-color: rgba(34, 183, 232, 0.08);
+}
+
+/* Мигающая рамка на объекте: рисуется дочерним оверлеем, не ломая вёрстку */
+.pointer-blink {
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  border: 3px solid #22b7e8;
+  box-shadow: 0 0 0 4px rgba(34, 183, 232, 0.25);
+  pointer-events: none;
+  z-index: 40;
+  animation: pointer-blink 0.55s ease-in-out 3;
+}
+.pointer-blink--attention {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+}
+@keyframes pointer-blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Неверный ответ в поле: короткое мигание красной рамкой */
+.field-wrong {
+  animation: field-wrong-flash 0.28s ease-in-out 3;
+}
+@keyframes field-wrong-flash {
+  0%, 100% { border-color: #e3e7ef; }
+  50% { border-color: #ef4444; }
+}
+
+/* Заметное мигание неверного ответа: рамка + свечение */
+.field-flash-wrong {
+  animation: field-flash-wrong 0.35s ease-in-out 3 !important;
+}
+@keyframes field-flash-wrong {
+  0%, 100% {
+    border-color: #e3e7ef;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  50% {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35);
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+	servers {
+		# HTTP/3 (QUIC) не используем: на части сетей он «висит» непредсказуемо
+		protocols h1 h2
+	}
+}
+
+# Домен задаётся переменной DOMAIN в .env (см. docker-compose.yml).
+# HTTPS — автоматический (Let's Encrypt), от Caddy ничего настраивать не нужно.
+
+{$DOMAIN}
+
+# сбрасываем у клиентов кеш HTTP/3 (QUIC): раньше он мог «висеть» на некоторых сетях
+header Alt-Svc "clear"
+
+encode gzip
+
+# Активный цвет приложения читается из файла: деплой меняет файл, Caddy
+# подхватывает без перезапуска — открытые уроки не прерываются.
+# медиафайлы неизменяемые — кешируем надолго (важно для медленных сетей)
+@media path /media/*
+header @media Cache-Control "public, max-age=31536000, immutable"
+
+reverse_proxy {file./etc/caddy/state/upstream}:8585
+
+# голоса и имена учеников — не для поисковиков; витрина (/) открыта для индексации
+@private path /s/* /t/* /api/* /uploads/*
+header @private X-Robots-Tag "noindex, nofollow"

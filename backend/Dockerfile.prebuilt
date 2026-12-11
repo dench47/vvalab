@@ -1,0 +1,7 @@
+# Быстрая сборка прод-образа без компиляции на VPS: бинарники собраны локально
+# (go build под linux/amd64 с вшитым frontend/dist), сюда только COPY.
+# База — предыдущий рабочий образ с уже установленными ffmpeg/python/edge-tts.
+ARG BASE=valschool-app:previous
+FROM ${BASE}
+COPY .deploy/valschool /srv/valschool
+COPY .deploy/create-teacher /srv/create-teacher
